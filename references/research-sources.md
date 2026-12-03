@@ -19,3 +19,4 @@ The two cases link the particular disclosures used. Refresh applicable filings a
 - [Skill creation best practices](https://agentskills.io/skill-creation/best-practices)
 - [Codex skills documentation](https://developers.openai.com/codex/skills)
 - [Claude Code skills documentation](https://code.claude.com/docs/en/skills)
+- [Grok Bot skills and routines](https://docs.grok.com/grok-bot/skills-routines-and-automations) — private skills are one library shared by the user's Bots. Grok Bot install for this package is in the README. Linked 2026-12-03.

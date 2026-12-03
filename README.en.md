@@ -24,7 +24,7 @@
 
 Serenity.skill turns the supply-chain research patterns observed in public [Serenity / @aleabitoreddit](https://x.com/aleabitoreddit) material into a workflow for ordinary investment research. Start with a technology theme, map the system and its constrained inputs, investigate companies, and return research priorities with evidence and counterarguments.
 
-The primary use case is an A-share technology or advanced-manufacturing theme scan. The same method also supports a company challenge, a comparison, or guided learning, and adapts to other requested markets. Funds and ETFs are an extension when requested.
+The default market in this fork is US and European technology and advanced manufacturing. The same method supports a company challenge, a comparison, or guided learning, and follows an explicitly requested market, including A-shares. Funds and ETFs are an extension when requested.
 
 ## What the research covers
 
@@ -118,11 +118,74 @@ For project-only use, change `SERENITY_DIR` to the absolute destination path:
 | Codex | `<project path>/.agents/skills/serenity-skill` |
 | Claude Code | `<project path>/.claude/skills/serenity-skill` |
 
-Start a new session after installation and confirm the skill is available. See the [Codex documentation](https://developers.openai.com/codex/skills) and [Claude Code documentation](https://code.claude.com/docs/en/skills). Other compatible clients use the same skill; consult their documentation for discovery paths and available research tools.
+Start a new session after installation and confirm the skill is available. See the [Codex documentation](https://developers.openai.com/codex/skills) and [Claude Code documentation](https://code.claude.com/docs/en/skills). Grok Bot is documented below. Other compatible clients use the same skill; consult their documentation for discovery paths and available research tools.
 
-Verification scope, September 14, 2026: Codex CLI 0.147.0 loaded the revised skill and completed an offline company-claim exercise. The Claude Code directory and package structure were checked, but model invocation has not been verified. This is not an end-to-end validation of every client, model or live data source.
+### Muse
 
-For an upgrade, first move the old installed `serenity-skill` directory outside the host's skill search paths as a backup, then copy the new package. Copying over an existing version leaves retired files behind; leaving a backup inside a skill search path can also load a duplicate. Repository READMEs, maintenance documents and `scripts/validate_skill.py` are not needed in the runtime directory.
+```bash
+SERENITY_DIR="$HOME/workspace/custom-skills/serenity-skill"
+mkdir -p "$SERENITY_DIR"
+cp -R SKILL.md LICENSE references assets examples agents "$SERENITY_DIR"/
+```
+
+In Muse, fetch the full X post with `custom.x_thread` / `x_post_fetch` before this skill summarizes or challenges it.
+
+### Grok Bot
+
+A Grok Bot user skill is a kebab-case folder. Its main file is `SKILL.md` with YAML frontmatter (`name`, `description`, plus the `license`, `compatibility`, and `metadata` already in this package). `references`, `assets`, `examples`, `LICENSE`, and `agents` sit beside `SKILL.md`. The runtime package is the same set Codex, Claude Code, and Muse copy: those paths only, not the READMEs, CHANGELOG, CONTRIBUTING, `evals/`, or the maintainer `scripts/`.
+
+The skills library is shared across that user's Grok Bot assistants. The [Grok Bot skills documentation](https://docs.grok.com/grok-bot/skills-routines-and-automations) describes private skills as one library shared by all of the user's Bots, and says to ask the Bot for a skill by name. That page does not publish a fixed on-disk path for importing a GitHub skill package, and it does not define a settings click-path for this install. The steps below describe the mechanism. Grok Bot reads the `SKILL.md` frontmatter. It does not read `agents/openai.yaml`; that file stays in the runtime package because Codex uses it. This repository does not add a separate Grok Bot adapter.
+
+After installation, ask for `serenity-skill` by name. Upstream remains [muxuuu/serenity-skill](https://github.com/muxuuu/serenity-skill). Clone this fork from `https://github.com/longyunBegin/serenity-skill`.
+
+**Ask a Grok Bot to install it from this fork.** Send this in a one-to-one conversation with a Grok Bot:
+
+```text
+Install serenity-skill from https://github.com/longyunBegin/serenity-skill
+into my Grok Bot skills library (the library shared by my assistants).
+The folder name must be serenity-skill, matching the name in SKILL.md.
+Include only the runtime package: SKILL.md, LICENSE, references, assets, examples, and agents.
+Do not include README, README.en.md, CHANGELOG, CONTRIBUTING, evals, or scripts.
+When finished, tell me the skill name and where you wrote it.
+```
+
+**Copy the runtime package into the skills library yourself.** Clone this fork, then copy the runtime package into a `serenity-skill` folder in that library. The official docs do not publish a fixed path, so the script does not guess one. The parenthesized commands run in a subshell. The subshell exits before `cp` when `SERENITY_DIR` is unset, empty, or its final path component is not `serenity-skill`.
+
+```bash
+git clone https://github.com/longyunBegin/serenity-skill.git
+cd serenity-skill
+# SERENITY_DIR = <your Grok Bot skills library>/serenity-skill
+(
+  set -euo pipefail
+  : "${SERENITY_DIR:?set SERENITY_DIR to your Grok Bot skills library/serenity-skill}"
+  dest="${SERENITY_DIR%/}"
+  if [ "${dest##*/}" != "serenity-skill" ]; then
+    echo "SERENITY_DIR must be the serenity-skill directory, not '$SERENITY_DIR'" >&2
+    exit 1
+  fi
+  mkdir -p "$dest"
+  cp -R SKILL.md LICENSE references assets examples agents "$dest"/
+)
+```
+
+Invoke in Grok Bot:
+
+```text
+Use serenity-skill to research US and European advanced-manufacturing bottlenecks.
+Explain the research priorities, dated evidence, and the strongest counterargument.
+```
+
+Tool routing on Grok Bot:
+
+- Public X/Twitter posts use the built-in public X read tools in the `x` namespace. For a status URL, take the numeric id from `/status/{id}` and call `get_posts_by_id`. For a post search, call `search_posts_all`. For an author's public posts, resolve the account with `get_users_by_username`, then call `get_users_posts`. Use the other public-read tools in that namespace when the question needs them. Do not use a browser or the Grok Build CLI (`grok`) for a public post. Direct messages, bookmarks, and the home timeline need the X plugin and are out of scope for this research skill.
+- A search snippet is not a retrieval. If the post cannot be fetched, say so and use the trackserenity.com archive, labeled with its date and possible lag.
+- Live research uses the host's web search and page fetch (`WebSearch`, `WebFetch`). When a fetch is empty or unusable, use the host browser. Filing and market-data sources stay on the paths in the [market source playbook](references/market-source-playbook.md). This skill supplies the method only; it does not ship a data account.
+
+If a Bot still cannot see the skill after it is in the library, enable that private skill for the Bot as the official docs describe, instead of installing a second copy.
+
+Verification scope, September 14, 2026: Codex CLI 0.147.0 loaded the skill as it stood then and completed an offline company-claim exercise. The Claude Code directory and package structure were checked, but model invocation has not been verified. The Grok Bot install mechanism and tool names were checked against the [official skills documentation](https://docs.grok.com/grok-bot/skills-routines-and-automations) and the host's public X read tools. This change has not been invoked end to end inside Grok Bot. This is not an end-to-end validation of every client, model, or live data source.
+
+For an upgrade, first move the old installed `serenity-skill` directory outside the host's skill search paths as a backup, then copy the new package. On Grok Bot, keep a single `serenity-skill` in the skills library: ask the assistant to replace the runtime package, or move the old folder aside before copying. Copying over an existing version leaves retired files behind; leaving a backup inside a skill search path can also load a duplicate. Repository READMEs, maintenance documents and `scripts/validate_skill.py` are not needed in the runtime directory.
 
 ## Research memo and local check
 
@@ -134,7 +197,7 @@ From the repository folder:
 python3 scripts/validate_skill.py .
 ```
 
-This checks the skill name, description and directory, not investment conclusions.
+This checks the skill name, description, directory, runtime package, and host-routing markers. It does not check investment conclusions.
 
 ## Repository layout
 
@@ -156,6 +219,8 @@ serenity-skill/
 │   └── demo-conversation.md
 └── evals/test-cases.md
 ```
+
+Codex, Claude Code, Muse, and Grok Bot install the same runtime package: `SKILL.md`, `LICENSE`, `references/`, `assets/`, `examples/`, and `agents/`. Grok Bot does not add an adapter under `agents/`; `agents/openai.yaml` remains the Codex display adapter.
 
 ## Research boundary
 

@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.3.0 — 2026-12-03 (longyunBegin fork)
+
+- Added a Grok Bot install path. The runtime package (`SKILL.md`, `LICENSE`,
+  `references/`, `assets/`, `examples/`, `agents/`) goes into the user's
+  shared Grok Bot skills library, or a Grok Bot is asked to import it from
+  this fork. README, maintenance docs, and `scripts/` stay out of the
+  runtime package, same as Codex, Claude Code, and Muse.
+- Routed public X posts by host. Muse keeps `custom.x_thread` /
+  `x_post_fetch`. Grok Bot uses the built-in public X read tools in the
+  `x` namespace (`get_posts_by_id`, `search_posts_all`, `get_users_posts`,
+  and the other public-read tools). A browser and the Grok Build CLI
+  (`grok`) are not the public-post route. Private X features stay out of
+  scope. A missing fetch is still stated, then the trackserenity.com
+  archive is the labeled fallback.
+- Routed Grok Bot live research to `WebSearch` and `WebFetch`, then the
+  host browser when a fetch is empty or unusable. Filing and market-data
+  sources stay in the market-source playbook.
+- No Grok Bot file under `agents/`. Grok Bot reads `SKILL.md` frontmatter;
+  `agents/openai.yaml` remains the Codex display adapter and is still
+  copied with the runtime package.
+- `scripts/validate_skill.py` now checks the runtime package and the
+  host-routing markers for Muse and Grok Bot.
+
 ## 1.2.0 — 2026-12-03 (longyunBegin fork)
 
 - Default market changed from A-shares to US / Europe; A-shares remain
