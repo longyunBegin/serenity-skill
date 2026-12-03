@@ -162,7 +162,7 @@ cp -R SKILL.md LICENSE references assets examples agents "$SERENITY_DIR"/
 | Codex | `<项目路径>/.agents/skills/serenity-skill` |
 | Claude Code | `<项目路径>/.claude/skills/serenity-skill` |
 
-安装后新开一个会话，确认能找到并调用 `serenity-skill`。目录规则见 [Codex 官方文档](https://developers.openai.com/codex/skills)和 [Claude Code 官方文档](https://code.claude.com/docs/en/skills)。其他兼容客户端使用同一份 Skill，安装位置和联网工具以各客户端文档为准。
+安装后新开一个会话，确认能找到并调用 `serenity-skill`。目录规则见 [Codex 官方文档](https://developers.openai.com/codex/skills)和 [Claude Code 官方文档](https://code.claude.com/docs/en/skills)。Grok Bot 见下方专节。其他兼容客户端使用同一份 Skill，安装位置和联网工具以各客户端文档为准。
 
 ### Muse
 
@@ -174,6 +174,58 @@ cp -R SKILL.md LICENSE references assets examples agents "$SERENITY_DIR"/
 
 Muse 里 X 帖子先走 `custom.x_thread` / `x_post_fetch` 拿全文，再进这个 skill 分析。
 
+### Grok Bot
+
+Grok Bot 的用户技能是一个 kebab-case 目录，主文件是带 YAML frontmatter 的 `SKILL.md`（`name`、`description`，以及本仓库已有的 `license`、`compatibility`、`metadata`）。`references`、`assets`、`examples`、`LICENSE`、`agents` 与 `SKILL.md` 放在一起，运行包和 Codex / Claude Code / Muse 相同：复制这几项，不复制 README、CHANGELOG、CONTRIBUTING、`evals/` 和维护用 `scripts/`。
+
+技能库在该用户的各个 Grok Bot 助手之间共享。[Grok Bot 官方说明](https://docs.grok.com/grok-bot/skills-routines-and-automations)把私人技能定义成所有 Bot 共用的一个库，并说明用技能名称向 Bot 提出请求。该页没有给出导入 GitHub 技能包的固定磁盘路径，也没有给出一套可照搬的设置菜单。下面只写机制。Grok Bot 读取 `SKILL.md` 的 frontmatter，不读取 `agents/openai.yaml`；该文件仍放在运行包里，因为 Codex 会用它。不为 Grok Bot 另加适配文件。
+
+安装后在对话里点名 `serenity-skill`。上游仓库仍是 [muxuuu/serenity-skill](https://github.com/muxuuu/serenity-skill)。本 fork 的克隆地址是 `https://github.com/longyunBegin/serenity-skill`。
+
+**让 Grok Bot 从本 fork 安装。** 在与一个 Grok Bot 的一对一对话里发送：
+
+```text
+请从 https://github.com/longyunBegin/serenity-skill 安装 serenity-skill，
+写入我的 Grok Bot 技能库（这个库由我的各个助手共享）。
+目录名必须是 serenity-skill，与 SKILL.md 里的 name 一致。
+只收录运行包：SKILL.md、LICENSE、references、assets、examples、agents。
+不要收录 README、README.en.md、CHANGELOG、CONTRIBUTING、evals 和 scripts。
+装好后告诉我技能名称和实际写入的位置。
+```
+
+**自己把运行包复制进技能库。** 先克隆本 fork，再把运行包复制到技能库里名为 `serenity-skill` 的目录。官方文档没有公开固定路径，所以脚本不猜路径。括号里的命令在子 shell 中运行：`SERENITY_DIR` 未设置、为空，或最后一级目录不是 `serenity-skill` 时，子 shell 在 `cp` 之前退出。
+
+```bash
+git clone https://github.com/longyunBegin/serenity-skill.git
+cd serenity-skill
+# SERENITY_DIR = <你的 Grok Bot 技能库>/serenity-skill
+(
+  set -euo pipefail
+  : "${SERENITY_DIR:?set SERENITY_DIR to your Grok Bot skills library/serenity-skill}"
+  dest="${SERENITY_DIR%/}"
+  if [ "${dest##*/}" != "serenity-skill" ]; then
+    echo "SERENITY_DIR must be the serenity-skill directory, not '$SERENITY_DIR'" >&2
+    exit 1
+  fi
+  mkdir -p "$dest"
+  cp -R SKILL.md LICENSE references assets examples agents "$dest"/
+)
+```
+
+在 Grok Bot 中调用：
+
+```text
+用 serenity-skill 研究现在美股和欧洲先进制造的供应链瓶颈，说明优先研究方向、证据和反方理由。
+```
+
+Grok Bot 上的工具路由：
+
+- 公开 X / Twitter 帖子使用内置 `x` 命名空间的公开读取工具：状态链接取出 `/status/{id}` 里的数字 id 后调用 `get_posts_by_id`；搜索帖子用 `search_posts_all`；作者的公开帖先用 `get_users_by_username` 解析账号，再调用 `get_users_posts`。同命名空间里的其他公开读取工具只在问题需要时使用。不要用浏览器，也不要使用 Grok Build CLI（`grok`）读取公开帖。私信、书签和主页时间线需要 X 插件，不属于这个投研技能。
+- 搜索摘要不是取回。取不到全文时要说明，再用 trackserenity.com 归档，并标明归档日期和可能的滞后。
+- 实时研究使用宿主的网页搜索和页面抓取（`WebSearch`、`WebFetch`）。抓取结果为空或不可用时，再用宿主浏览器。公告和行情来源仍按 [市场来源手册](references/market-source-playbook.md)。这个技能只提供方法，不附带数据账号。
+
+若某个 Bot 在技能已经写入库之后仍找不到它，按官方文档在该 Bot 上启用这个私人技能，而不是再装一份。
+
 ### Fork 说明（longyunBegin，1.2.0，2026-12-03）
 
 本 fork 的改动：默认市场由 A 股改为美股 / 欧洲；新增瓶颈估值模块
@@ -183,9 +235,11 @@ Muse 里 X 帖子先走 `custom.x_thread` / `x_post_fetch` 拿全文，再进这
 稀释、流动性、保证金、收入确认重述）。上游仍是
 [muxuuu/serenity-skill](https://github.com/muxuuu/serenity-skill)。
 
-验证范围（2026-09-14）：Codex CLI 0.147.0 已实际加载新版，并完成离线材料下的公司主张辨析；Claude Code 的目录与包结构已核对，模型调用尚未实测。这不代表所有客户端、模型和联网数据源已经完成端到端验证。
+1.3.0（2026-12-03）在同一套研究方法上增加 Grok Bot。安装进该用户各助手共享的技能库；公开 X 帖走内置 `x` 命名空间的公开读取工具；实时网页走 `WebSearch` / `WebFetch`，抓取为空或不可用时再用宿主浏览器。Codex、Claude Code、Muse 的安装目录和工具路由保持原样。
 
-已有旧版本时，先把旧 `serenity-skill` 安装目录移到 Skill 搜索目录以外备份，再复制新版。直接覆盖不会移除旧版已退役的文件；在同一搜索目录留着旧副本还可能重复加载。仓库内的 README、维护文档和 `scripts/validate_skill.py` 不需要复制到运行目录。
+验证范围（2026-09-14）：Codex CLI 0.147.0 已实际加载当时的版本，并完成离线材料下的公司主张辨析；Claude Code 的目录与包结构已核对，模型调用尚未实测。Grok Bot 的安装机制和工具名对照了 [官方技能说明](https://docs.grok.com/grok-bot/skills-routines-and-automations) 与宿主的公开 X 读取工具；这次改动没有在 Grok Bot 里做端到端调用。这不代表所有客户端、模型和联网数据源已经完成端到端验证。
+
+已有旧版本时，先把旧 `serenity-skill` 安装目录移到 Skill 搜索目录以外备份，再复制新版。Grok Bot 的技能库里同样只保留一份 `serenity-skill`：让助手替换运行包，或先移走旧目录再复制。直接覆盖不会移除旧版已退役的文件；在同一搜索目录留着旧副本还可能重复加载。仓库内的 README、维护文档和 `scripts/validate_skill.py` 不需要复制到运行目录。
 
 ## 研究备忘录
 
@@ -197,7 +251,7 @@ Muse 里 X 帖子先走 `custom.x_thread` / `x_post_fetch` 拿全文，再进这
 python3 scripts/validate_skill.py .
 ```
 
-这条命令检查名称、描述和目录，不验证投资结论。
+这条命令检查名称、描述、目录、运行包和各宿主的工具路由标记，不验证投资结论。
 
 ## 仓库结构
 
@@ -224,6 +278,8 @@ serenity-skill/
 └── evals/
     └── test-cases.md
 ```
+
+Codex、Claude Code、Muse、Grok Bot 安装的是同一份运行包：`SKILL.md`、`LICENSE`、`references/`、`assets/`、`examples/`、`agents/`。Grok Bot 不另增 `agents/` 适配文件；`agents/openai.yaml` 仍只服务 Codex。
 
 ## 研究边界
 

@@ -38,10 +38,15 @@ checking. Run this checklist before citing a Serenity post as evidence:
 - **"Only supplier" claims are usually exaggerated.** Check whether other
   qualified suppliers exist for the same component before repeating
   exclusivity.
-- **X retrieval is often blocked.** Fetch the post in full first
-  (`custom.x_thread` / `x_post_fetch` in Muse; trackserenity.com archive
-  as a labeled fallback). A post summarized from a search snippet is not
-  a verified quote.
+- **X retrieval is often blocked.** Fetch the post in full first.
+  On Muse: `custom.x_thread` / `x_post_fetch`. On Grok Bot: the built-in
+  public X reads in the `x` namespace (`get_posts_by_id`,
+  `search_posts_all`, `get_users_by_username`, then `get_users_posts`).
+  Do not use a browser or the Grok Build CLI (`grok`) for a public post.
+  On any other host, use that
+  host's own X-post tool when it has one. The trackserenity.com archive
+  is a labeled fallback (state its date and possible lag). A post
+  summarized from a search snippet is not a verified quote.
 - **A post's company, market-share and valuation claims** require their
   own company or industry evidence; they are not established by
   reproducing the post.
