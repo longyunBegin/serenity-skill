@@ -25,7 +25,22 @@ Compare the relevant layers: end demand, system integration, modules, chips/devi
 
 Include obvious leaders, plausible upstream suppliers, and alternative technical routes. Look for concrete constraints such as qualification lead time, yield, expansion difficulty, supplier concentration, or capacity reservations. Check whether the proposed constraint is temporary, expanding, or already easing.
 
-Use global supply-chain evidence even when the final candidates are A-share companies. A market preference changes which securities the user studies, not where demand or competition comes from.
+Quantify the bottleneck per layer instead of describing it in adjectives:
+supplier count, validation cycle in months, yield range (industry
+inference only — never cite as company data), current and planned capacity
+with its operational date, and expansion time. See
+[bottleneck valuation](bottleneck-valuation.md) for the table and the
+photonics 0–8 layer example.
+
+Split every pipeline or capacity figure before using it: firm disclosed
+orders, design-win / ramp-start programs, and non-binding pipeline are
+three different buckets, and a capacity ceiling is not a forecast. Split
+revenue recognition the same way: check for restatements before comparing
+growth rates.
+
+Use global supply-chain evidence even when the final candidates are
+A-share companies. A market preference changes which securities the user
+studies, not where demand or competition comes from.
 
 ## Trace the company to earnings
 
