@@ -14,6 +14,7 @@ Grade a claim by how directly the material supports it, not just by the prestige
 | Product page or demonstration | Product positioning and claimed capability | Installed base, production volume or market share |
 | Industry research or media | The underlying observations, estimates and assumptions disclosed | Facts not supported by its own sources |
 | Social post | The author's published thesis or lead | Company facts, returns or supplier relationships asserted in it |
+| X post, fetched in full | The author's published thesis, with the full text verified | Company facts still need a filing or other primary source; the post alone does not establish them |
 
 A report can contain both reported financial figures and management forecasts or commissioned market estimates. Identify which part you are using. Copying an estimate into an exchange filing does not turn it into an independently verified customer fact.
 
@@ -27,6 +28,8 @@ For each material claim, retain:
 - what the source does not establish and what could contradict the claim.
 
 Read the source before citing it. Use search snippets to locate documents, then verify the relevant passage. If you cannot retrieve it, mark the lead unverified and seek an accessible primary alternative.
+
+For X posts, fetch the full text first (host route: `custom.x_thread` / `x_post_fetch` in Muse; trackserenity.com archive as a labeled fallback). X retrieval is frequently blocked for direct search, so a post that was not fetched in full must not be quoted as if it had been. A social post's identity, returns and supplier claims are self-reported and unverified until a filing confirms them — see the Serenity correction checklist in [public-profile-and-evaluation.md](public-profile-and-evaluation.md).
 
 Prefer the latest applicable disclosure, but keep older material when it establishes a change over time. Compare forecasts with later actual results. Keep consolidated and parent-only figures distinct, and distinguish year-on-year growth from balance-sheet changes since year-end. Use the source's reporting currency and units; identify restated comparatives and corporate actions when calculating changes or per-share values. Match price dates, share counts and earnings periods when calculating valuation; an unlabeled quote is not a verified closing price.
 
