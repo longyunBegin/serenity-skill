@@ -25,6 +25,19 @@ Important checks:
 - short interest and options-driven volatility;
 - sell-side estimate gap.
 
+Small-cap additions (bottleneck companies are often small and loss-making):
+
+- cash runway: cash on hand, quarterly burn, and the going-concern note —
+  never state a runway figure management did not give;
+- dilution: share count over time, recent issues, warrants, and converts;
+- liquidity: average daily traded value, spread, and which listing is the
+  liquid one (home listing first; Frankfurt / OTC copies are thin);
+- margin / collateral: a broker can set maintenance margin to 100%
+  (zero collateral value) on a volatile small cap — check before assuming
+  the position can be held on margin;
+- revenue recognition: check for restatements (IFRS 15 / ASC 606) before
+  comparing growth rates across periods.
+
 ## A-shares
 
 Primary source path:
@@ -129,10 +142,24 @@ Primary source path:
 - customer partnership announcements;
 - trade journals and standards bodies.
 
+Sweden (Nasdaq Stockholm) — primary source path:
+
+- press releases via Cision (news.cision.com), interim reports and annual
+  reports on the company IR site;
+- the interim report PDF is the authoritative source for segment splits
+  and restated comparatives — the press release alone is not enough;
+- Finansinspektionen short register for short positions.
+
 Important checks:
 
 - liquidity;
 - translation risk;
 - government grant dependence;
 - acquisition optionality;
-- specialist investor coverage gaps.
+- specialist investor coverage gaps;
+- dual listings: a Frankfurt listing (for example 2DG) or an OTC listing
+  (for example SIVEF) is a copy of the home listing, not a separate
+  company — price, liquidity and margin treatment can differ sharply;
+- the company may not publish forward guidance at all (the board does
+  not publish forward-looking forecasts) — do not invent a guidance
+  number to test an "inflection" claim against.
