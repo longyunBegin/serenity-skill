@@ -164,6 +164,25 @@ cp -R SKILL.md LICENSE references assets examples agents "$SERENITY_DIR"/
 
 安装后新开一个会话，确认能找到并调用 `serenity-skill`。目录规则见 [Codex 官方文档](https://developers.openai.com/codex/skills)和 [Claude Code 官方文档](https://code.claude.com/docs/en/skills)。其他兼容客户端使用同一份 Skill，安装位置和联网工具以各客户端文档为准。
 
+### Muse
+
+```bash
+SERENITY_DIR="$HOME/workspace/custom-skills/serenity-skill"
+mkdir -p "$SERENITY_DIR"
+cp -R SKILL.md LICENSE references assets examples agents "$SERENITY_DIR"/
+```
+
+Muse 里 X 帖子先走 `custom.x_thread` / `x_post_fetch` 拿全文，再进这个 skill 分析。
+
+### Fork 说明（longyunBegin，1.2.0，2026-12-03）
+
+本 fork 的改动：默认市场由 A 股改为美股 / 欧洲；新增瓶颈估值模块
+`references/bottleneck-valuation.md`（三档区间、不给单点目标价、反推
+当前股价已假设什么、pipeline 分已披露订单 / 设计中标 / 无约束力意向）；
+新增 Serenity 纠错清单；瑞典 / 法兰克福小市值股检查项（现金跑道、
+稀释、流动性、保证金、收入确认重述）。上游仍是
+[muxuuu/serenity-skill](https://github.com/muxuuu/serenity-skill)。
+
 验证范围（2026-09-14）：Codex CLI 0.147.0 已实际加载新版，并完成离线材料下的公司主张辨析；Claude Code 的目录与包结构已核对，模型调用尚未实测。这不代表所有客户端、模型和联网数据源已经完成端到端验证。
 
 已有旧版本时，先把旧 `serenity-skill` 安装目录移到 Skill 搜索目录以外备份，再复制新版。直接覆盖不会移除旧版已退役的文件；在同一搜索目录留着旧副本还可能重复加载。仓库内的 README、维护文档和 `scripts/validate_skill.py` 不需要复制到运行目录。
