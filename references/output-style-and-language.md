@@ -8,7 +8,7 @@ Link each material claim to its source close to the claim. For long PDFs, identi
 
 ## Chinese investment language
 
-Use natural Chinese and explain technical terms where they affect the decision:
+Use natural Chinese and explain technical terms where they affect the decision. When answering in Chinese, use Chinese units (万/亿) for financial figures, keep it simple, and state only the key points. Do not use B/M English units for amounts. Valuation is always a range (bear/base/bull), never a single price target — see [bottleneck valuation](bottleneck-valuation.md).
 
 - 产业链卡点: the particular constraint, not a generic “core supplier” label.
 - 商业进展: distinguish development, sampling, qualification, delivery and revenue.
