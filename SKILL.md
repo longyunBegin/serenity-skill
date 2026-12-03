@@ -1,11 +1,12 @@
 ---
 name: serenity-skill
-description: Research technology and advanced-manufacturing investments using Serenity-inspired supply-chain bottleneck analysis. Use for theme scans, company thesis challenges, candidate comparisons, or learning this method. Prioritize A-shares unless another market is requested. Return research priorities, dated evidence, profit implications, and conditions that would change the judgment.
+description: Research technology and advanced-manufacturing investments using Serenity-inspired supply-chain bottleneck analysis. Use for theme scans, company thesis challenges, candidate comparisons, or learning this method. Prioritize US and European markets unless another market is requested. Return research priorities, dated evidence, profit implications, and conditions that would change the judgment.
 license: MIT
 compatibility: Requires a host agent with web search or access to current filings for live research.
 metadata:
   author: muxu
-  version: "1.1.0"
+  version: "1.2.0"
+  fork: longyunBegin — US/Europe default, bottleneck valuation, X-post retrieval
   short-description: Supply-chain bottleneck research for ordinary investors
 ---
 
@@ -22,7 +23,9 @@ This is an independent interpretation of public research material, not an offici
 - **Candidate comparison:** compare the supplied companies on business position, earnings exposure, evidence, valuation pressure, and failure conditions, using a comparable reporting period.
 - **Conversation or learning:** respond to the current question at the requested depth. For guided practice, read [the dialogue protocol](references/serenity-dialogue-protocol.md) and ask one focused question at a time.
 
-Default to A-share technology and advanced manufacturing when the user leaves the scope open. Respect an explicitly requested market or industry. Use global customers, suppliers, and competing technologies when they help explain the A-share business.
+Default to US and European technology and advanced manufacturing when the user leaves the scope open (US: SEC EDGAR; Europe: local exchange filings, Cision for Swedish companies, Frankfurt for German listings). Respect an explicitly requested market or industry, including A-shares. Use global customers, suppliers, and competing technologies when they help explain the business. Prefer non-mainland sources first for overseas companies: official sites, exchange announcements, PR Newswire/Cision and other primary sources; mainland media only as a supplement.
+
+When the user shares an X/Twitter status URL, fetch the full post first with the host's X-post route (in Muse: `custom.x_thread` / `x_post_fetch` skill) before summarizing or challenging it. A search snippet is not a retrieval. If the post cannot be fetched, say so and use the trackserenity.com archive as a fallback, labeled with its date and possible lag.
 
 ## Work from current evidence
 
@@ -38,7 +41,7 @@ If live access is unavailable or a material source cannot be read, identify the 
 2. **Supply-chain position:** what component, process, equipment, material, or infrastructure is affected, and what alternatives can customers use?
 3. **Company exposure:** what does the company actually sell, to whom, and at what commercial stage? Keep development, sampling, qualification, production, orders, and recognized revenue distinct.
 4. **Earnings capture:** how material is this business, and can demand turn into revenue, margins, cash flow, and shareholder earnings? Check financing and customer bargaining power where relevant.
-5. **Valuation and timing:** what expectations are already priced in, using dated market data and an explicit earnings period? If price or valuation data are missing, say that price attractiveness is unresolved.
+5. **Valuation and timing:** what expectations are already priced in, using dated market data and an explicit earnings period? If price or valuation data are missing, say that price attractiveness is unresolved. For bottleneck companies, follow [bottleneck valuation](references/bottleneck-valuation.md): never give a single price target; give a bear/base/bull range, state the conditions that would unlock each case, and reverse-check what the current price already assumes. Use Chinese units (万/亿) when answering in Chinese, keep it simple, and state only the key points.
 6. **Counterargument:** what evidence or change in technology, supply, demand, customers, or financials would make the priority fall?
 
 Explain supply-chain layer priorities before the final company ranking, but keep both provisional while gathering evidence. Update them when company economics contradict the initial bottleneck hypothesis. An upstream position, an obscure name, or an unpopular view does not by itself deserve a higher rank.
